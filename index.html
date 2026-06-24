@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gamified Interview Prep Arena - Leaderboard</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0f172a;
+            color: #f8fafc;
+            margin: 40px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        h2 { 
+            color: #38bdf8; 
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+        
+        .form-box {
+            background: #1e293b;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            display: flex;
+            gap: 15px;
+            align-items: flex-end;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+        .form-group label {
+            margin-bottom: 5px;
+            font-size: 0.85rem;
+            color: #94a3b8;
+        }
+        .form-group input {
+            background: #0f172a;
+            border: 1px solid #334155;
+            padding: 10px;
+            border-radius: 4px;
+            color: white;
+            font-size: 1rem;
+        }
+        .form-group input:focus {
+            outline: none;
+            border-color: #38bdf8;
+        }
+        button {
+            background: #0284c7;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            height: 42px;
+        }
+        button:hover { background: #0369a1; }
+
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #1e293b;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        th, td {
+            padding: 15px;
+            text-align: center;
+            border-bottom: 1px solid #334155;
+        }
+        th { 
+            background-color: #0284c7; 
+            color: white; 
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+        tr:hover { background-color: #334155; }
+        .streak {
+            background-color: #b45309;
+            color: #fef3c7;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        .points {
+            color: #4ade80;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>🎯 Interview Prep Arena - Leaderboard</h2>
+        
+        <form id="user-form" class="form-box">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" required placeholder="e.g. John_Doe">
+            </div>
+            <div class="form-group">
+                <label for="streak">Streak 🔥</label>
+                <input type="number" id="streak" min="0" required placeholder="e.g. 5">
+            </div>
+            <div class="form-group">
+                <label for="points">Points 🪙</label>
+                <input type="number" id="points" min="0" required placeholder="e.g. 200">
+            </div>
+            <button type="submit">Add User</button>
+        </form>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>User ID</th>
+                    <th>Username</th>
+                    <th>Current Streak 🔥</th>
+                    <th>Total Points 🪙</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="users-table-body">
+                </tbody>
+        </table>
+    </div>
+
+    <script>
+        
+        async function fetchUsers() {
+    try {
+        const response = await fetch('http://localhost:5000/api/users');
+        const result = await response.json();
+        
+        if (result.success) {
+            const tableBody = document.getElementById('users-table-body');
+            tableBody.innerHTML = ''; 
+            
+            result.data.forEach(user => {
+                const row = `
+                    <tr>
+                        <td>${user.user_id}</td>
+                        <td><strong>${user.username}</strong></td>
+                        <td><span class="streak">${user.current_streak} Days</span></td>
+                        <td><span class="points">${user.total_points} pts</span></td>
+                        <td>
+                            <button onclick="updateStreak(${user.user_id})" style="background-color: #ff9800; color: white; border: none; padding: 5px 10px; cursor: pointer; border-radius: 4px;">
+                                🔥 +1 Day
+                            </button>
+                        </td>
+                    </tr>
+                `;
+                tableBody.innerHTML += row;
+            });
+        }
+    } catch (error) {
+        console.error('Error fetching data:', error);
+    }
+}
+
+async function fetchUsers() {
+    try {
+        const response = await fetch('http://localhost:5000/api/users');
+        const result = await response.json();
+        
+        if (result.success) {
+            const tableBody = document.getElementById('users-table-body');
+            tableBody.innerHTML = ''; 
+            
+            result.data.forEach(user => {
+                const row = `
+                    <tr>
+                        <td>${user.user_id}</td>
+                        <td><strong>${user.username}</strong></td>
+                        <td><span class="streak">${user.current_streak} Days</span></td>
+                        <td><span class="points">${user.total_points} pts</span></td>
+                        <td>
+                            <button onclick="updateStreak(${user.user_id})" style="background-color: #ff9800; color: white; border: none; padding: 5px 10px; cursor: pointer; border-radius: 4px;">
+                                🔥 +1 Day
+                            </button>
+                        </td>
+                    </tr>
+                `;
+                tableBody.innerHTML += row;
+            });
+        }
+    } catch (error) {
+        console.error('Error fetching data:', error);
+    }
+}
+
+
+async function updateStreak(userId) {
+    try {
+        const response = await fetch(`http://localhost:5000/api/users/${userId}/increment`, {
+            method: 'PUT'
+        });
+        const result = await response.json();
+        if (result.success) {
+            fetchUsers(); 
+        } else {
+            alert('Update failed: ' + result.message);
+        }
+    } catch (error) {
+        console.error('Error updating streak:', error);
+    }
+}
+
+                
+
+        
+        document.getElementById('user-form').addEventListener('submit', async (e) => {
+            e.preventDefault(); 
+            
+            const username = document.getElementById('username').value;
+            const current_streak = document.getElementById('streak').value;
+            const total_points = document.getElementById('points').value;
+
+            try {
+                const response = await fetch('http://localhost:5000/api/users', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, current_streak, total_points })
+                });
+
+                const result = await response.json();
+                if (result.success) {
+                    alert('User added successfully');
+                    document.getElementById('user-form').reset(); 
+                    fetchUsers(); 
+                }
+            } catch (error) {
+                console.error('Error adding user:', error);
+            }
+        });
+
+        window.onload = fetchUsers;
+    </script>
+</body>
+</html>
